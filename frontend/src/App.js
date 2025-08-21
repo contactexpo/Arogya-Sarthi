@@ -13,6 +13,8 @@ const AdvancedDrawingCanvas = ({ onDrawingChange, canvasData }) => {
   const [lastPoint, setLastPoint] = useState(null);
   const [strokeHistory, setStrokeHistory] = useState([]);
   const [currentStroke, setCurrentStroke] = useState([]);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const [penSettings, setPenSettings] = useState({
     color: '#2563eb',
     thickness: 2,
