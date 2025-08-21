@@ -1,34 +1,231 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for Arogya Sarthi */
+.App {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Drawing Canvas Specific Styles */
+.drawing-canvas-container {
+  @apply bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.drawing-canvas-container:hover {
+  @apply border-blue-400;
 }
 
-.App-link {
-    color: #61dafb;
+#prescription-canvas {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease-in-out;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+#prescription-canvas:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Patient and Doctor Cards */
+.patient-item:hover,
+.prescription-card:hover {
+  transform: translateY(-2px);
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Custom scrollbar for prescription lists */
+.prescriptions-list::-webkit-scrollbar,
+.patients-list::-webkit-scrollbar,
+.reminders-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.prescriptions-list::-webkit-scrollbar-track,
+.patients-list::-webkit-scrollbar-track,
+.reminders-list::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 3px;
+}
+
+.prescriptions-list::-webkit-scrollbar-thumb,
+.patients-list::-webkit-scrollbar-thumb,
+.reminders-list::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.prescriptions-list::-webkit-scrollbar-thumb:hover,
+.patients-list::-webkit-scrollbar-thumb:hover,
+.reminders-list::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Medicine Card Styling */
+.medicine-item {
+  border-left: 4px solid #10b981;
+  transition: all 0.2s ease-in-out;
+}
+
+.medicine-item:hover {
+  background-color: #ecfdf5 !important;
+  border-left-color: #059669;
+}
+
+/* Reminder Card Styling */
+.reminder-item {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-left: 4px solid #f59e0b;
+}
+
+/* Navigation Active States */
+nav button:hover {
+  transform: translateY(-1px);
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Form Elements */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Button Hover Effects */
+button {
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Prescription Image Styling */
+.prescription-image img {
+  border-radius: 8px;
+  background-color: white;
+  padding: 8px;
+}
+
+/* Loading States */
+.loading {
+  @apply animate-pulse bg-gray-200;
+}
+
+/* Success/Error States */
+.success {
+  @apply bg-green-50 border-green-200 text-green-800;
+}
+
+.error {
+  @apply bg-red-50 border-red-200 text-red-800;
+}
+
+/* Dashboard Grid Responsive */
+@media (max-width: 1024px) {
+  .doctor-dashboard .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .prescription-area {
+    order: -1;
+  }
+  
+  #prescription-canvas {
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .additional-details {
+    grid-template-columns: 1fr !important;
+  }
+  
+  #prescription-canvas {
+    width: 100%;
+    height: 400px;
+  }
+  
+  .canvas-tools {
+    text-align: center;
+  }
+}
+
+/* Print Styles for Prescriptions */
+@media print {
+  .prescription-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .prescription-image img {
+    max-height: none !important;
+  }
+  
+  nav,
+  .canvas-tools,
+  button {
+    display: none !important;
+  }
+}
+
+/* Accessibility Improvements */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode Support */
+@media (prefers-contrast: high) {
+  .border-gray-200 {
+    border-color: #000;
+  }
+  
+  .text-gray-600 {
+    color: #000;
+  }
+}
+
+/* Animation for new prescriptions */
+.prescription-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Canvas Drawing Cursor */
+#prescription-canvas.drawing {
+  cursor: crosshair;
+}
+
+/* Mobile Touch Optimization */
+@media (hover: none) and (pointer: coarse) {
+  #prescription-canvas {
+    touch-action: none;
+  }
+  
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Dark Mode Support (Future Enhancement) */
+@media (prefers-color-scheme: dark) {
+  /* Will be implemented when dark mode is added */
 }
