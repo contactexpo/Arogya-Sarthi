@@ -168,11 +168,14 @@ backend:
     file: "server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Basic reminder CRUD endpoints created for patient medication alerts"
+      - working: true
+        agent: "testing"
+        comment: "Medication reminder APIs working correctly: Create reminder, Get patient reminders - 2/2 tests passed. Reminders properly linked to patients and prescriptions with datetime handling and active status filtering."
 
 frontend:
   - task: "Digital Drawing Canvas"
