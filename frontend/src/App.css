@@ -2,205 +2,1184 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom styles for Arogya Sarthi */
-.App {
+/* CSS Variables for Consistent Design */
+:root {
+  --primary-blue: #2563eb;
+  --primary-green: #16a34a;
+  --primary-red: #dc2626;
+  --gray-50: #f8fafc;
+  --gray-100: #f1f5f9;
+  --gray-200: #e2e8f0;
+  --gray-300: #cbd5e1;
+  --gray-600: #475569;
+  --gray-800: #1e293b;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --border-radius: 8px;
+  --transition: all 0.2s ease-in-out;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--gray-50);
+  line-height: 1.5;
 }
 
-/* Drawing Canvas Specific Styles */
-.drawing-canvas-container {
-  @apply bg-gray-50 p-4 rounded-lg border-2 border-dashed border-gray-300;
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.drawing-canvas-container:hover {
-  @apply border-blue-400;
+/* ===========================================
+   MOBILE-OPTIMIZED NAVIGATION
+   =========================================== */
+
+.mobile-navigation {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, #3b82f6 100%);
+  padding: 1rem;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-#prescription-canvas {
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  transition: all 0.2s ease-in-out;
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
-#prescription-canvas:hover {
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+.app-logo {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
-/* Patient and Doctor Cards */
-.patient-item:hover,
-.prescription-card:hover {
+.nav-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  min-width: 80px;
+  cursor: pointer;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
   transform: translateY(-2px);
-  transition: transform 0.2s ease-in-out;
 }
 
-/* Custom scrollbar for prescription lists */
-.prescriptions-list::-webkit-scrollbar,
-.patients-list::-webkit-scrollbar,
-.reminders-list::-webkit-scrollbar {
-  width: 6px;
+.nav-btn.active {
+  background: white;
+  color: var(--primary-blue);
+  box-shadow: var(--shadow-sm);
 }
 
-.prescriptions-list::-webkit-scrollbar-track,
-.patients-list::-webkit-scrollbar-track,
-.reminders-list::-webkit-scrollbar-track {
-  background: #f1f5f9;
+.nav-icon {
+  font-size: 1.25rem;
+}
+
+.nav-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ===========================================
+   ADVANCED DRAWING CANVAS
+   =========================================== */
+
+.advanced-drawing-container {
+  background: white;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.drawing-toolbar {
+  background: var(--gray-50);
+  padding: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.toolbar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.toolbar-row:last-child {
+  margin-bottom: 0;
+}
+
+.pen-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.control-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-600);
+}
+
+.thickness-slider {
+  width: 100px;
+  height: 6px;
   border-radius: 3px;
+  background: var(--gray-200);
+  outline: none;
+  -webkit-appearance: none;
 }
 
-.prescriptions-list::-webkit-scrollbar-thumb,
-.patients-list::-webkit-scrollbar-thumb,
-.reminders-list::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 3px;
+.thickness-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--primary-blue);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
 }
 
-.prescriptions-list::-webkit-scrollbar-thumb:hover,
-.patients-list::-webkit-scrollbar-thumb:hover,
-.reminders-list::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+.thickness-value {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  font-weight: 500;
+  min-width: 30px;
 }
 
-/* Medicine Card Styling */
-.medicine-item {
-  border-left: 4px solid #10b981;
-  transition: all 0.2s ease-in-out;
+.pen-colors {
+  display: flex;
+  gap: 0.5rem;
 }
 
-.medicine-item:hover {
-  background-color: #ecfdf5 !important;
-  border-left-color: #059669;
+.color-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
 }
 
-/* Reminder Card Styling */
-.reminder-item {
+.color-btn:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-md);
+}
+
+.color-btn.active {
+  border-color: var(--gray-800);
+  box-shadow: var(--shadow-lg);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 44px;
+}
+
+.undo-btn {
+  background: var(--gray-200);
+  color: var(--gray-600);
+}
+
+.undo-btn:hover:not(:disabled) {
+  background: var(--gray-300);
+  transform: translateY(-1px);
+}
+
+.undo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.clear-btn {
+  background: var(--primary-red);
+  color: white;
+}
+
+.clear-btn:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.canvas-container {
+  position: relative;
+  background: white;
+}
+
+.drawing-canvas {
+  display: block;
+  width: 100%;
+  height: 400px;
+  cursor: crosshair;
+  touch-action: none; /* Prevents scrolling while drawing */
+  user-select: none;
+}
+
+.canvas-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prescription-hint {
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--gray-600);
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+/* ===========================================
+   MOBILE DOCTOR DASHBOARD
+   =========================================== */
+
+.mobile-doctor-dashboard {
+  flex: 1;
+  background: var(--gray-50);
+}
+
+.mobile-header {
+  background: white;
+  padding: 1.5rem 1rem;
+  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.dashboard-title {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--gray-800);
+  margin: 0 0 0.5rem 0;
+}
+
+.doctor-welcome {
+  color: var(--gray-600);
+  margin: 0;
+}
+
+.dashboard-subtitle {
+  color: var(--gray-600);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.mobile-layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Search Section */
+.search-section {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.section-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0 0 1rem 0;
+}
+
+.search-bar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.mobile-search-input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.mobile-search-input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.mobile-search-btn {
+  padding: 0.75rem 1.5rem;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  min-width: 60px;
+}
+
+.mobile-search-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.mobile-search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Patient Cards */
+.mobile-patient-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.mobile-patient-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  margin-bottom: 0.75rem;
+  background: white;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.mobile-patient-card:hover {
+  border-color: var(--primary-blue);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.mobile-patient-card.selected {
+  border-color: var(--primary-blue);
+  background: #eff6ff;
+}
+
+.patient-info {
+  flex: 1;
+}
+
+.patient-name {
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 0.25rem;
+}
+
+.patient-details {
+  color: var(--gray-600);
+  font-size: 0.875rem;
+}
+
+.select-indicator {
+  color: var(--primary-blue);
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+/* Prescription Section */
+.prescription-section {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.patient-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.mobile-action-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 44px;
+}
+
+.mobile-action-btn.primary {
+  background: var(--primary-green);
+  color: white;
+}
+
+.mobile-action-btn.primary:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+}
+
+.mobile-action-btn.cancel {
+  background: var(--primary-red);
+  color: white;
+}
+
+.mobile-action-btn.cancel:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* Prescription Form */
+.mobile-prescription-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0;
+}
+
+.canvas-section {
+  width: 100%;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field-label {
+  font-weight: 500;
+  color: var(--gray-700);
+  font-size: 0.875rem;
+}
+
+.mobile-textarea,
+.mobile-date-input {
+  padding: 0.75rem;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  resize: vertical;
+}
+
+.mobile-textarea:focus,
+.mobile-date-input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.save-prescription-btn {
+  padding: 1rem 2rem;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 50px;
+}
+
+.save-prescription-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.save-prescription-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Prescription History */
+.prescription-history {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobile-prescription-list {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.mobile-prescription-card {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.prescription-header {
+  margin-bottom: 1rem;
+}
+
+.prescription-date {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  background: var(--gray-100);
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.prescription-item {
+  margin-bottom: 1rem;
+}
+
+.prescription-item:last-child {
+  margin-bottom: 0;
+}
+
+.prescription-item strong {
+  color: var(--gray-800);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.prescription-item p {
+  margin: 0;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+/* Medicine Grid */
+.medicine-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.medicine-card {
+  background: var(--gray-50);
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: 0.75rem;
+  border-left: 4px solid var(--primary-green);
+}
+
+.medicine-name {
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 0.25rem;
+}
+
+.medicine-details {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  margin-bottom: 0.25rem;
+}
+
+.medicine-instructions {
+  font-size: 0.75rem;
+  color: var(--primary-blue);
+  font-style: italic;
+}
+
+.mobile-prescription-img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--gray-200);
+  margin-top: 0.5rem;
+}
+
+/* Loading and Empty States */
+.loading-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--gray-600);
+}
+
+.no-patient-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--gray-600);
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.no-patient-state h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--gray-800);
+}
+
+.no-patient-state p {
+  margin: 0;
+}
+
+/* ===========================================
+   MOBILE PATIENT DASHBOARD
+   =========================================== */
+
+.mobile-patient-dashboard {
+  flex: 1;
+  background: var(--gray-50);
+}
+
+.patient-login-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.login-card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0 0 1.5rem 0;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.mobile-phone-input {
+  padding: 1rem;
+  border: 2px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.mobile-phone-input:focus {
+  outline: none;
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.mobile-login-btn {
+  padding: 1rem 2rem;
+  background: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  min-height: 50px;
+}
+
+.mobile-login-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.mobile-login-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Patient Content */
+.patient-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.patient-info-card,
+.prescriptions-card,
+.reminders-card {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin: 0 0 1rem 0;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background: var(--gray-50);
+  border-radius: var(--border-radius);
+}
+
+.info-label {
+  font-weight: 500;
+  color: var(--gray-600);
+}
+
+.info-value {
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+/* Mobile Prescriptions */
+.mobile-prescriptions-list {
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.mobile-prescription-item {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.prescription-date-header {
+  background: var(--primary-blue);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.prescription-detail {
+  margin-bottom: 1rem;
+}
+
+.prescription-detail:last-child {
+  margin-bottom: 0;
+}
+
+.detail-label {
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
+}
+
+.detail-value {
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+/* Mobile Medicine Cards */
+.medicines-mobile-list {
+  margin-top: 0.5rem;
+}
+
+.mobile-medicine-card {
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  border: 1px solid #0ea5e9;
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.medicine-name-mobile {
+  font-weight: 700;
+  color: var(--gray-800);
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.medicine-details-mobile {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  margin-bottom: 0.25rem;
+}
+
+.medicine-instructions-mobile {
+  font-size: 0.75rem;
+  color: var(--primary-blue);
+  font-style: italic;
+  background: rgba(37, 99, 235, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+}
+
+.mobile-prescription-image {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--gray-200);
+  margin-top: 0.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Mobile Reminders */
+.mobile-reminders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mobile-reminder-item {
   background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 1px solid #f59e0b;
+  border-radius: var(--border-radius);
+  padding: 1rem;
   border-left: 4px solid #f59e0b;
 }
 
-/* Navigation Active States */
-nav button:hover {
-  transform: translateY(-1px);
-  transition: transform 0.2s ease-in-out;
+.reminder-medicine {
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 0.5rem;
 }
 
-/* Form Elements */
-input:focus,
-textarea:focus,
-select:focus {
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+.reminder-details {
+  font-size: 0.875rem;
+  color: var(--gray-600);
+  margin-bottom: 0.25rem;
 }
 
-/* Button Hover Effects */
-button {
-  transition: all 0.2s ease-in-out;
+.reminder-next {
+  font-size: 0.75rem;
+  color: #92400e;
+  font-weight: 500;
 }
 
-button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+/* Empty States */
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--gray-600);
 }
 
-button:active {
-  transform: translateY(0);
+.empty-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  opacity: 0.6;
 }
 
-/* Prescription Image Styling */
-.prescription-image img {
-  border-radius: 8px;
-  background-color: white;
-  padding: 8px;
-}
+/* ===========================================
+   RESPONSIVE DESIGN
+   =========================================== */
 
-/* Loading States */
-.loading {
-  @apply animate-pulse bg-gray-200;
-}
-
-/* Success/Error States */
-.success {
-  @apply bg-green-50 border-green-200 text-green-800;
-}
-
-.error {
-  @apply bg-red-50 border-red-200 text-red-800;
-}
-
-/* Dashboard Grid Responsive */
-@media (max-width: 1024px) {
-  .doctor-dashboard .grid {
+/* Large screens (desktop) */
+@media (min-width: 1024px) {
+  .mobile-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  
+  .search-section {
+    position: sticky;
+    top: 2rem;
+  }
+  
+  .info-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .patient-content {
+    display: grid;
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
   
-  .prescription-area {
-    order: -1;
+  .prescriptions-card,
+  .reminders-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
   }
   
-  #prescription-canvas {
+  .card-title {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Medium screens (tablet) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .form-fields {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .field-group:first-child {
+    grid-column: 1 / -1;
+  }
+  
+  .medicine-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .drawing-canvas {
+    height: 300px;
+  }
+}
+
+/* Small screens (mobile) */
+@media (max-width: 767px) {
+  .nav-content {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .nav-buttons {
     width: 100%;
-    max-width: 600px;
-  }
-}
-
-@media (max-width: 768px) {
-  .additional-details {
-    grid-template-columns: 1fr !important;
+    justify-content: space-around;
   }
   
-  #prescription-canvas {
+  .nav-btn {
+    flex: 1;
+    max-width: 120px;
+  }
+  
+  .mobile-layout {
+    padding: 0.75rem;
+    gap: 1rem;
+  }
+  
+  .search-section,
+  .prescription-section {
+    padding: 1rem;
+  }
+  
+  .patient-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .section-title {
+    font-size: 1.125rem;
+  }
+  
+  .search-bar {
+    flex-direction: column;
+  }
+  
+  .mobile-search-btn {
     width: 100%;
-    height: 400px;
   }
   
-  .canvas-tools {
-    text-align: center;
+  .drawing-canvas {
+    height: 250px;
+  }
+  
+  .toolbar-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  
+  .pen-controls {
+    justify-content: space-between;
+  }
+  
+  .pen-colors {
+    justify-content: center;
+  }
+  
+  .action-buttons {
+    justify-content: space-around;
+  }
+  
+  .action-btn {
+    flex: 1;
   }
 }
 
-/* Print Styles for Prescriptions */
-@media print {
-  .prescription-card {
-    break-inside: avoid;
-    page-break-inside: avoid;
+/* Extra small screens */
+@media (max-width: 480px) {
+  .mobile-layout {
+    padding: 0.5rem;
   }
   
-  .prescription-image img {
-    max-height: none !important;
+  .search-section,
+  .prescription-section,
+  .patient-info-card,
+  .prescriptions-card,
+  .reminders-card {
+    padding: 0.75rem;
   }
   
-  nav,
-  .canvas-tools,
-  button {
-    display: none !important;
+  .dashboard-title {
+    font-size: 1.5rem;
+  }
+  
+  .section-title,
+  .form-title,
+  .card-title {
+    font-size: 1rem;
+  }
+  
+  .drawing-canvas {
+    height: 200px;
+  }
+  
+  .nav-btn {
+    padding: 0.5rem 0.75rem;
+  }
+  
+  .nav-icon {
+    font-size: 1rem;
+  }
+  
+  .nav-label {
+    font-size: 0.7rem;
   }
 }
 
-/* Accessibility Improvements */
+/* ===========================================
+   ACCESSIBILITY & TOUCH OPTIMIZATIONS
+   =========================================== */
+
+/* Touch-friendly button sizes */
+button, input, textarea, select {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+/* Focus indicators */
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid var(--primary-blue);
   outline-offset: 2px;
 }
 
-/* High Contrast Mode Support */
+/* High contrast mode support */
 @media (prefers-contrast: high) {
-  .border-gray-200 {
-    border-color: #000;
+  :root {
+    --gray-200: #000;
+    --gray-600: #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .mobile-navigation,
+  .drawing-toolbar,
+  .action-buttons,
+  .mobile-action-btn {
+    display: none !important;
   }
   
-  .text-gray-600 {
-    color: #000;
+  .mobile-prescription-image,
+  .prescription-image img {
+    max-height: none !important;
   }
 }
 
-/* Animation for new prescriptions */
-.prescription-card {
-  animation: fadeInUp 0.3s ease-out;
+/* ===========================================
+   LOADING ANIMATIONS
+   =========================================== */
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
 }
 
-@keyframes fadeInUp {
+@keyframes slideInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
@@ -208,24 +1187,57 @@ textarea:focus-visible {
   }
 }
 
-/* Canvas Drawing Cursor */
-#prescription-canvas.drawing {
-  cursor: crosshair;
+.mobile-prescription-card,
+.mobile-medicine-card,
+.mobile-reminder-item {
+  animation: slideInUp 0.3s ease-out;
 }
 
-/* Mobile Touch Optimization */
-@media (hover: none) and (pointer: coarse) {
-  #prescription-canvas {
-    touch-action: none;
-  }
-  
-  button {
-    min-height: 44px;
-    min-width: 44px;
-  }
+.loading-state {
+  animation: pulse 2s infinite;
 }
 
-/* Dark Mode Support (Future Enhancement) */
-@media (prefers-color-scheme: dark) {
-  /* Will be implemented when dark mode is added */
+/* ===========================================
+   PERFORMANCE OPTIMIZATIONS
+   =========================================== */
+
+/* GPU acceleration for transforms */
+.nav-btn,
+.mobile-patient-card,
+.action-btn,
+.mobile-action-btn {
+  will-change: transform;
+}
+
+/* Contain layout thrashing */
+.mobile-patient-list,
+.mobile-prescriptions-list,
+.mobile-reminders-list {
+  contain: layout;
+}
+
+/* Optimize scroll performance */
+.mobile-patient-list::-webkit-scrollbar,
+.mobile-prescriptions-list::-webkit-scrollbar,
+.mobile-reminders-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mobile-patient-list::-webkit-scrollbar-track,
+.mobile-prescriptions-list::-webkit-scrollbar-track,
+.mobile-reminders-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mobile-patient-list::-webkit-scrollbar-thumb,
+.mobile-prescriptions-list::-webkit-scrollbar-thumb,
+.mobile-reminders-list::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 2px;
+}
+
+.mobile-patient-list::-webkit-scrollbar-thumb:hover,
+.mobile-prescriptions-list::-webkit-scrollbar-thumb:hover,
+.mobile-reminders-list::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
 }
